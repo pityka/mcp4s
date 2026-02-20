@@ -33,10 +33,10 @@ trait Mcp4sModule extends ScalaModule with ScalafmtModule with PublishModule {
 
   def pomSettings = PomSettings(
     description = "MCP (Model Context Protocol) for Scala",
-    organization = "io.github.mcp4s",
+    organization = "io.github.pityka",
     url = "https://github.com/mcp4s/mcp4s",
     licenses = Seq(License.`Apache-2.0`),
-    versionControl = VersionControl.github("mcp4s", "mcp4s"),
+    versionControl = VersionControl.github("pityka", "mcp4s"),
     developers = Seq(Developer("mcp4s", "MCP4S Contributors", "https://github.com/mcp4s"))
   )
 
@@ -49,6 +49,7 @@ trait Mcp4sModule extends ScalaModule with ScalafmtModule with PublishModule {
 }
 
 object core extends Mcp4sModule {
+  def artifactName = "mcp4s-core"
   def mvnDeps = Seq(
     mvn"org.typelevel::cats-effect::${Versions.catsEffect}",
     mvn"io.circe::circe-core::${Versions.circe}",
@@ -61,6 +62,7 @@ object core extends Mcp4sModule {
 }
 
 object server extends Mcp4sModule {
+  def artifactName = "mcp4s-server"
   def moduleDeps = Seq(core)
 
   def mvnDeps = Seq(
@@ -77,6 +79,7 @@ object server extends Mcp4sModule {
 }
 
 object client extends Mcp4sModule {
+  def artifactName = "mcp4s-client"
   def moduleDeps = Seq(core)
 
   def mvnDeps = Seq(
